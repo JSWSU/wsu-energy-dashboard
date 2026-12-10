@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "November 18, 2026",
+  "lastUpdated": "December 10, 2026",
   "years": {
     "FY2020": {
       "cost": [
@@ -217,7 +217,7 @@
         1719298,
         1636989,
         1789327,
-        1874538,
+        1838884,
         2062119,
         2237293,
         2062199,
@@ -231,7 +231,7 @@
         93211,
         102813,
         127964,
-        139662,
+        142636,
         164872,
         177235,
         150822,
@@ -287,15 +287,15 @@
       "forecast": false
     },
     "FY2027": {
-      "cost": 22265954,
-      "mmbtu": 1536120,
-      "rate": 14.49,
+      "cost": 22230300,
+      "mmbtu": 1539094,
+      "rate": 14.44,
       "forecast": true
     }
   },
   "notes": {
     "FY2026": "Complete year: 12 actual months. Electric = Avista + Inland bills; gas = Kinect invoices + Avista gas bills.",
-    "FY2027": "4 actual months (July 2026 to October 2026, actual bills); November 2026 to June 2027 forecast (same-month prior year, electric trend, 10% gas hedge).",
+    "FY2027": "5 actual months (July 2026 to November 2026, actual bills); December 2026 to June 2027 forecast (same-month prior year, electric trend, 10% gas hedge).",
     "sources": "FY2020-FY2024 from the archived Energy Data for Projection summaries; FY2025 from the archived Energy Cost Projection Report July 2025; FY2026-FY2027 from the live FY2027 workbook."
   }
 }
