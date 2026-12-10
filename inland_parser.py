@@ -111,6 +111,11 @@ RE_SPILL_SURCHARGE_RATED = re.compile(
 RE_SPILL_SURCHARGE_SIMPLE = re.compile(
     r"Federal\s+Spill\s+Surcharge(?:\s*-\s*" + DEC + r"%)?\s*(" + MONEY + r")"
 )
+# Bills from 11/25/2026 rename the same 4% charge:
+#  "BPA Surcharge - 4% 1,760 kWh @ 0.0036 $6.34"
+RE_SPILL_SURCHARGE_BPA = re.compile(
+    r"BPA\s+Surcharge(?:\s*-\s*" + DEC + r"%)?\s*" + INT + r"\s*kWh\s*@\s*" + DEC + r"\s*(" + MONEY + r")"
+)
 RE_DONATION = re.compile(r"Inland Foundation Donation\s*(" + MONEY + r")")
 RE_CAPITAL_CREDIT = re.compile(r"Capital Credit(?: Refund)?\s*(" + MONEY + r")")
 RE_OUTDOOR = re.compile(r"Outdoor Lighting(?: Charge)?\s*(" + MONEY + r")")
@@ -283,6 +288,8 @@ def parse_pdf(pdf_path: str | Path) -> list[BillRecord]:
         m = RE_SPILL_SURCHARGE_RATED.search(block)
         if not m:
             m = RE_SPILL_SURCHARGE_SIMPLE.search(block)
+        if not m:
+            m = RE_SPILL_SURCHARGE_BPA.search(block)
         if m:
             rec.spill_surcharge = _money(m.group(1))
 
